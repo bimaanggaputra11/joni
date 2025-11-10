@@ -1,5 +1,4 @@
-// ⚠️ PENTING: Ganti dengan API Token Anda dari Replicate
-// Dapatkan di: https://replicate.com/account/api-tokens
+
 
 const CONFIG = {
     // Masukkan API Token Replicate Anda di sini
