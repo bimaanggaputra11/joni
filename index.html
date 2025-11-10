@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Anime Generator - Transform Your Photo</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>✨ AI Anime Generator</h1>
+            <p>Transform your photo into beautiful anime art</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-box" id="uploadBox">
+                    <div class="upload-icon">📸</div>
+                    <h2>Upload Your Photo</h2>
+                    <p>Click or drag & drop your image here</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <button class="btn-upload" onclick="document.getElementById('fileInput').click()">
+                        Choose File
+                    </button>
+                </div>
+
+                <!-- Preview Section -->
+                <div class="preview-section" id="previewSection" style="display: none;">
+                    <div class="image-container">
+                        <img id="previewImage" alt="Preview">
+                        <button class="btn-change" onclick="changeImage()">Change Image</button>
+                    </div>
+                    <button class="btn-generate" id="generateBtn" onclick="generateAnime()">
+                        🎨 Generate Anime Version
+                    </button>
+                </div>
+            </section>
+
+            <!-- Loading Section -->
+            <section class="loading-section" id="loadingSection" style="display: none;">
+                <div class="loader"></div>
+                <p class="loading-text">Creating your anime artwork...</p>
+                <p class="loading-subtext">This may take 20-30 seconds</p>
+            </section>
+
+            <!-- Result Section -->
+            <section class="result-section" id="resultSection" style="display: none;">
+                <h2>✨ Your Anime Transformation</h2>
+                <div class="result-container">
+                    <div class="result-images">
+                        <div class="result-image-box">
+                            <h3>Original</h3>
+                            <img id="originalImage" alt="Original">
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="result-image-box">
+                            <h3>Anime Version</h3>
+                            <img id="resultImage" alt="Result">
+                        </div>
+                    </div>
+                    <div class="result-actions">
+                        <button class="btn-download" onclick="downloadImage()">
+                            📥 Download Result
+                        </button>
+                        <button class="btn-new" onclick="resetApp()">
+                            🔄 Generate New
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section class="error-section" id="errorSection" style="display: none;">
+                <div class="error-box">
+                    <div class="error-icon">⚠️</div>
+                    <h3>Oops! Something went wrong</h3>
+                    <p id="errorMessage"></p>
+                    <button class="btn-retry" onclick="resetApp()">Try Again</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by Replicate AI & Stable Diffusion</p>
+        </footer>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
